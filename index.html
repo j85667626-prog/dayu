@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>大禹的超能治水之旅</title>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-bg">
+      <div class="wave wave-a"></div>
+      <div class="wave wave-b"></div>
+      <div class="wave wave-c"></div>
+    </div>
+    <div class="loading-content">
+      <div class="brand-chip">超能故事绘本</div>
+      <h1>大禹的超能治水之旅</h1>
+      <p>点一下，开启好玩故事</p>
+      <div class="water-progress">
+        <div class="water-progress__fill" id="progressFill"></div>
+      </div>
+      <button class="start-button hidden" id="startButton">点击开启</button>
+    </div>
+  </div>
+
+  <main class="story-app hidden" id="storyApp">
+    <div class="floating-brand">超能精神计划</div>
+    <nav class="story-nav" id="storyNav"></nav>
+    <div class="audio-panel">
+      <button class="audio-btn" id="musicToggle" type="button">音乐:开</button>
+      <button class="audio-btn" id="sfxToggle" type="button">音效:开</button>
+    </div>
+
+    <section class="story-page page-intro active" data-page="1" data-title="启动页">
+      <div class="page-bg" style="background-image:url('./assets/1.png')"></div>
+      <div class="page-overlay soft"></div>
+      <div class="page-inner intro-inner">
+        <div class="title-pill">第1页</div>
+        <div class="intro-copy glass">
+          <h2>大禹的超能治水之旅</h2>
+          <p>简单铺垫故事背景，让水流主题在加载里先和你打个招呼。</p>
+        </div>
+        <button class="cta-button" data-scroll="2">继续看故事</button>
+      </div>
+    </section>
+
+    <section class="story-page tilt-page" data-page="2" data-title="发大水啦">
+      <div class="page-bg move-bg" style="background-image:url('./assets/2.jpg')"></div>
+      <div class="page-overlay flood"></div>
+      <div class="page-inner bottom-left">
+        <div class="copy-card">
+          <div class="title-pill">第2页</div>
+          <h2>糟糕！发大水啦</h2>
+          <p>天天下雨不停歇，河水涨呀涨，漫出了河岸。大洪水来了，小动物和人们都没地方去，急坏啦。</p>
+        </div>
+        <div class="page-tip">左右轻滑，感受洪水轻轻晃动</div>
+      </div>
+    </section>
+
+    <section class="story-page" data-page="3" data-title="老办法失灵">
+      <div class="page-bg" style="background-image:url('./assets/3.jpg')"></div>
+      <div class="page-overlay darken"></div>
+      <div class="page-inner center-bottom">
+        <button class="interactive-badge" id="collapseDam">点击土堆试试看</button>
+        <div class="copy-card">
+          <div class="title-pill">第3页</div>
+          <h2>洪水太凶，老办法不管用</h2>
+          <p>有人想堵水，堆石头、垒土块，可洪水太厉害。堵得越紧，水涨得越高，一下子就冲开了，根本没用。</p>
+        </div>
+      </div>
+      <div class="burst-message" id="damMessage">堵不住！水更凶啦</div>
+      <div class="debris-layer" id="debrisLayer"></div>
+    </section>
+
+    <section class="story-page" data-page="4" data-title="大禹登场">
+      <div class="page-bg" style="background-image:url('./assets/4.jpg')"></div>
+      <div class="page-overlay warm"></div>
+      <div class="page-inner center-bottom">
+        <button class="hero-button" id="heroEntry">点亮大禹</button>
+        <div class="copy-card">
+          <div class="title-pill">第4页</div>
+          <h2>超能英雄，大禹登场</h2>
+          <p>这时候，勇敢的大禹来啦。他看着大家受苦，心里特别着急，下定决心：一定要把洪水治好。</p>
+        </div>
+      </div>
+      <div class="speech-bubble" id="heroBubble">我来想办法，治好大洪水！</div>
+      <div class="sparkle-layer" id="sparkleLayer"></div>
+    </section>
+
+    <section class="story-page" data-page="5" data-title="决心升级">
+      <div class="page-bg" style="background-image:url('./assets/5.jpg')"></div>
+      <div class="page-overlay warm"></div>
+      <div class="page-inner top-right">
+        <div class="copy-card">
+          <div class="title-pill">第5页</div>
+          <h2>超能英雄，继续发光</h2>
+          <p>大禹不只是勇敢，他还特别靠谱。站出来之后，他没有只说大话，而是认真观察水势，准备找出真正管用的办法。</p>
+        </div>
+        <button class="interactive-badge" id="resolveButton">看看大禹的决心</button>
+      </div>
+      <div class="resolve-ring" id="resolveRing"></div>
+    </section>
+
+    <section class="story-page journey-page" data-page="6" data-title="出发治水">
+      <div class="page-bg" style="background-image:url('./assets/6.jpg')"></div>
+      <div class="page-overlay bright"></div>
+      <div class="page-inner bottom-left">
+        <div class="copy-card">
+          <div class="title-pill">第6页</div>
+          <h2>出发！带着工具去治水</h2>
+          <p>说干就干！大禹拿好工具，喊上大家一起出发。带着满满的干劲，用超能行动力，开启治水大行动。</p>
+        </div>
+        <div class="step-meter">
+          <div class="step-meter__label">治水行动开始啦</div>
+          <div class="step-meter__bar"><span id="journeyBar"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-page" data-page="7" data-title="挖河道开山口">
+      <div class="page-bg" style="background-image:url('./assets/7.jpg')"></div>
+      <div class="page-overlay bright"></div>
+      <div class="page-inner">
+        <div class="copy-card top-left slim">
+          <div class="title-pill">第7页</div>
+          <h2>超能干活，挖河道开山口</h2>
+          <p>大家一起使劲干，挖宽河道、打通山口。顺着水的性子来，洪水乖乖顺着河道流，再也不乱跑啦。</p>
+        </div>
+        <div class="scene-switcher">
+          <button class="scene-chip active" data-scene="left">挖河道</button>
+          <button class="scene-chip" data-scene="right">开山口</button>
+        </div>
+        <div class="tool-panel">
+          <button class="tool-button" data-tool="shovel">挥动铲子</button>
+          <button class="tool-button" data-tool="hammer">敲开山口</button>
+        </div>
+        <div class="flow-caption" id="flowCaption">有方法、肯出力，难题就怕超能干劲！</div>
+      </div>
+    </section>
+
+    <section class="story-page" data-page="8" data-title="第一次过家门">
+      <div class="page-bg" style="background-image:url('./assets/8.jpg')"></div>
+      <div class="page-overlay warm"></div>
+      <div class="page-inner bottom-left">
+        <div class="copy-card">
+          <div class="title-pill">第8页</div>
+          <h2>第一次路过家门</h2>
+          <p>妻子刚生了宝宝，他特别想进去抱抱孩子，可洪水还没治好，他不能停下。</p>
+        </div>
+        <button class="interactive-badge" id="holdHero">长按听大禹心里话</button>
+      </div>
+      <div class="speech-bubble quiet" id="holdBubble">等治好洪水，再回家看你们。</div>
+    </section>
+
+    <section class="story-page timeline-page" data-page="9" data-title="三过家门">
+      <div class="page-bg" style="background-image:url('./assets/9.jpg')"></div>
+      <div class="page-overlay soft"></div>
+      <div class="page-inner">
+        <div class="copy-card top-left slim">
+          <div class="title-pill">第9页</div>
+          <h2>第二次、第三次路过家门</h2>
+          <p>十三年治水，大禹三次没进家门，一心只为治好洪水。</p>
+        </div>
+        <div class="timeline-box">
+          <button class="timeline-step active" data-step="0">第一次</button>
+          <button class="timeline-step" data-step="1">第二次</button>
+          <button class="timeline-step" data-step="2">第三次</button>
+        </div>
+        <div class="timeline-caption" id="timelineCaption">第一次路过，他咬咬牙继续往前走。</div>
+      </div>
+    </section>
+
+    <section class="story-page celebration-page" data-page="10" data-title="治水成功">
+      <div class="page-bg" style="background-image:url('./assets/10.jpg')"></div>
+      <div class="page-overlay bright"></div>
+      <div class="page-inner center-bottom">
+        <button class="cta-button" id="fireworksButton">点击屏幕放烟花</button>
+        <div class="copy-card">
+          <div class="title-pill">第10页</div>
+          <h2>成功啦！洪水被治服了</h2>
+          <p>经过好多天的努力，大洪水终于被治服啦。河水乖乖听话，大地恢复生机，大家都能开开心心过日子啦。</p>
+        </div>
+      </div>
+      <canvas class="fireworks" id="fireworksCanvas"></canvas>
+      <div class="success-title" id="successTitle">治水成功！太厉害啦</div>
+    </section>
+
+    <section class="story-page" data-page="11" data-title="超能精神">
+      <div class="page-bg" style="background-image:url('./assets/11.jpg')"></div>
+      <div class="page-overlay warm"></div>
+      <div class="page-inner">
+        <div class="copy-card top-left slim">
+          <div class="title-pill">第11页</div>
+          <h2>大禹的超能精神</h2>
+          <p>遇难题不退缩，爱动脑想妙招，有干劲肯坚持，有担当为大家。这就是超厉害的超能精神。</p>
+        </div>
+        <div class="icon-grid">
+          <button class="icon-card" data-meaning="勇敢是看到困难也不后退。">勇敢</button>
+          <button class="icon-card" data-meaning="爱动脑就是先观察，再想办法。">爱动脑</button>
+          <button class="icon-card" data-meaning="有干劲就是认准目标就认真做。">有干劲</button>
+          <button class="icon-card" data-meaning="有担当就是心里装着大家。">有担当</button>
+        </div>
+        <div class="meaning-box" id="meaningBox">点一点上面的图标，看看超能精神说明。</div>
+      </div>
+    </section>
+
+    <section class="story-page share-page" data-page="12" data-title="分享页">
+      <div class="page-bg" style="background-image:url('./assets/12.png')"></div>
+      <div class="page-overlay soft"></div>
+      <div class="page-inner bottom-left">
+        <div class="copy-card">
+          <div class="title-pill">第12页</div>
+          <h2>和超能一起，传承大禹超能精神</h2>
+          <p>遇困难不慌，用智慧加实力，轻松搞定所有难题。点击分享，解锁你的专属超能勇士 IP。</p>
+        </div>
+        <div class="share-actions">
+          <button class="cta-button" id="makePoster">分享海报</button>
+          <button class="ghost-button" data-scroll="1">回到开头</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="poster-modal hidden" id="posterModal">
+    <div class="poster-panel">
+      <button class="poster-close" id="closePoster" aria-label="关闭">×</button>
+      <canvas id="posterCanvas" width="720" height="1280"></canvas>
+      <div class="poster-actions">
+        <a class="cta-button" id="downloadPoster" download="dayu-poster.png">保存海报</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loadingScreen = document.getElementById("loadingScreen");
+const storyApp = document.getElementById("storyApp");
+const progressFill = document.getElementById("progressFill");
+const startButton = document.getElementById("startButton");
+const pages = [...document.querySelectorAll(".story-page")];
+const storyNav = document.getElementById("storyNav");
+const toast = document.getElementById("toast");
+const musicToggle = document.getElementById("musicToggle");
+const sfxToggle = document.getElementById("sfxToggle");
+
+const timelineTexts = [
+  "第一次路过，他咬咬牙继续往前走。",
+  "第二次路过，孩子会哭着找爸爸。",
+  "第三次路过，孩子都长这么大了。"
+];
+
+let progress = 0;
+let loadingReady = false;
+let audioContext = null;
+let masterGain = null;
+let bgmGain = null;
+let bgmTimer = null;
+let bgmAudio = null;
+let audioReady = false;
+let musicEnabled = true;
+let sfxEnabled = true;
+let lastPageIndex = -1;
+window.__dayuAudioManager = true;
+
+function ensureAudioContext() {
+  if (audioContext) return;
+  const Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) return;
+  audioContext = new Ctor();
+  masterGain = audioContext.createGain();
+  masterGain.gain.value = 0.8;
+  masterGain.connect(audioContext.destination);
+  bgmGain = audioContext.createGain();
+  bgmGain.gain.value = 0.16;
+  bgmGain.connect(masterGain);
+}
+
+function syncAudioButtons() {
+  if (musicToggle) musicToggle.textContent = musicEnabled ? "音乐:开" : "音乐:关";
+  if (sfxToggle) sfxToggle.textContent = sfxEnabled ? "音效:开" : "音效:关";
+}
+
+function stopBackgroundMusic() {
+  if (bgmTimer) {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+  if (bgmAudio) {
+    bgmAudio.pause();
+    bgmAudio.currentTime = 0;
+  }
+}
+
+function playTone(freq, duration, type, targetGain) {
+  if (!audioContext || !masterGain || !sfxEnabled) return;
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(targetGain, audioContext.currentTime + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start();
+  osc.stop(audioContext.currentTime + duration + 0.05);
+}
+
+function playClickSfx() {
+  playTone(740, 0.09, "triangle", 0.18);
+}
+
+function playSwitchSfx() {
+  if (!audioContext || !masterGain || !sfxEnabled) return;
+  playTone(520, 0.08, "sine", 0.12);
+  setTimeout(() => playTone(760, 0.09, "sine", 0.12), 70);
+}
+
+function startBackgroundMusic() {
+  if (!musicEnabled) return;
+  if (!bgmAudio) {
+    bgmAudio = new Audio("./assets/soundgallerydt-chinese-china-music-175674.mp3");
+    bgmAudio.loop = true;
+    bgmAudio.preload = "auto";
+    bgmAudio.volume = 0.38;
+  }
+  bgmAudio.play().catch(() => {});
+}
+
+async function unlockAudio() {
+  ensureAudioContext();
+  if (!audioContext) return;
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+  audioReady = true;
+  syncAudioButtons();
+  if (musicEnabled) startBackgroundMusic();
+}
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  syncAudioButtons();
+  if (musicEnabled) startBackgroundMusic();
+  else stopBackgroundMusic();
+}
+
+function toggleSfx() {
+  sfxEnabled = !sfxEnabled;
+  syncAudioButtons();
+}
+
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+function initLoading() {
+  const timer = setInterval(() => {
+    progress += Math.random() * 12;
+    const value = Math.min(100, Math.floor(progress));
+    progressFill.style.width = `${value}%`;
+    if (value >= 100) {
+      clearInterval(timer);
+      loadingReady = true;
+      startButton.classList.remove("hidden");
+    }
+  }, 180);
+}
+
+function enterStory() {
+  if (!loadingReady) return;
+  loadingScreen.classList.add("hidden");
+  storyApp.classList.remove("hidden");
+  document.body.style.overflow = "auto";
+}
+
+function buildNav() {
+  pages.forEach((page, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `跳到第${index + 1}页`);
+    dot.addEventListener("click", () => {
+      page.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    storyNav.appendChild(dot);
+  });
+}
+
+function observePages() {
+  const navButtons = [...storyNav.children];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const index = pages.indexOf(entry.target);
+        navButtons.forEach((btn) => btn.classList.remove("active"));
+        navButtons[index]?.classList.add("active");
+      });
+    },
+    { threshold: 0.55 }
+  );
+  pages.forEach((page) => observer.observe(page));
+}
+
+function bindScrollButtons() {
+  document.querySelectorAll("[data-scroll]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = pages.find((page) => page.dataset.page === button.dataset.scroll);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+function bindTiltPage() {
+  const tiltPage = document.querySelector(".tilt-page");
+  const bg = tiltPage?.querySelector(".move-bg");
+  if (!tiltPage || !bg) return;
+
+  const move = (clientX, clientY) => {
+    const rect = tiltPage.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width - 0.5) * 18;
+    const y = ((clientY - rect.top) / rect.height - 0.5) * 14;
+    bg.style.transform = `translate(${x}px, ${y}px) scale(1.05)`;
+  };
+
+  tiltPage.addEventListener("pointermove", (event) => move(event.clientX, event.clientY));
+  tiltPage.addEventListener("pointerleave", () => {
+    bg.style.transform = "translate(0, 0) scale(1)";
+  });
+}
+
+function bindDamBurst() {
+  const trigger = document.getElementById("collapseDam");
+  const layer = document.getElementById("debrisLayer");
+  const message = document.getElementById("damMessage");
+  if (!trigger || !layer || !message) return;
+
+  trigger.addEventListener("click", () => {
+    layer.innerHTML = "";
+    for (let i = 0; i < 18; i += 1) {
+      const dot = document.createElement("span");
+      dot.style.left = `${34 + Math.random() * 30}%`;
+      dot.style.top = `${40 + Math.random() * 18}%`;
+      dot.style.background = i % 2 ? "#b6875f" : "#d6b48d";
+      dot.style.setProperty("--x", `${Math.random() * 180 - 90}px`);
+      dot.style.setProperty("--y", `${-120 - Math.random() * 40}px`);
+      layer.appendChild(dot);
+    }
+    message.classList.add("show");
+    setTimeout(() => message.classList.remove("show"), 1500);
+  });
+}
+
+function bindHeroEffects() {
+  const heroEntry = document.getElementById("heroEntry");
+  const bubble = document.getElementById("heroBubble");
+  const sparkleLayer = document.getElementById("sparkleLayer");
+  if (!heroEntry || !bubble || !sparkleLayer) return;
+
+  heroEntry.addEventListener("click", () => {
+    sparkleLayer.innerHTML = "";
+    for (let i = 0; i < 16; i += 1) {
+      const star = document.createElement("span");
+      star.style.left = `${38 + Math.random() * 24}%`;
+      star.style.top = `${24 + Math.random() * 24}%`;
+      star.style.background = i % 2 ? "#ffd56e" : "#fff8cf";
+      star.style.setProperty("--x", `${Math.random() * 160 - 80}px`);
+      star.style.setProperty("--y", `${Math.random() * 120 - 120}px`);
+      sparkleLayer.appendChild(star);
+    }
+    bubble.classList.add("show");
+    setTimeout(() => bubble.classList.remove("show"), 1800);
+  });
+
+  const resolveButton = document.getElementById("resolveButton");
+  const resolveRing = document.getElementById("resolveRing");
+  resolveButton?.addEventListener("click", () => {
+    resolveRing.classList.remove("active");
+    void resolveRing.offsetWidth;
+    resolveRing.classList.add("active");
+    showToast("观察水势，顺着水性想办法。");
+  });
+}
+
+function bindJourneyBar() {
+  const page = document.querySelector(".journey-page");
+  const bar = document.getElementById("journeyBar");
+  if (!page || !bar) return;
+
+  const update = () => {
+    const rect = page.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const ratio = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+    bar.style.width = `${Math.max(8, ratio * 100)}%`;
+  };
+
+  storyApp.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function bindSceneTools() {
+  const sceneButtons = document.querySelectorAll(".scene-chip");
+  const toolButtons = document.querySelectorAll(".tool-button");
+  const flowCaption = document.getElementById("flowCaption");
+  const pageBg = document.querySelector('[data-page="7"] .page-bg');
+  if (!flowCaption || !pageBg) return;
+
+  sceneButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      sceneButtons.forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      if (button.dataset.scene === "left") {
+        pageBg.style.transform = "scale(1.08) translateX(7%)";
+        flowCaption.textContent = "左边正在挖宽河道，水路慢慢变顺畅。";
+      } else {
+        pageBg.style.transform = "scale(1.08) translateX(-7%)";
+        flowCaption.textContent = "右边正在开山口，洪水找到更大的出口。";
+      }
+    });
+  });
+
+  toolButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      toolButtons.forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      flowCaption.textContent =
+        button.dataset.tool === "shovel"
+          ? "一铲一铲挖下去，河道越挖越宽。"
+          : "叮叮当当凿开石头，山口被慢慢打通。";
+      pageBg.animate(
+        [
+          { transform: pageBg.style.transform || "scale(1)" },
+          { transform: `${pageBg.style.transform || "scale(1)"} translateY(-4px)` },
+          { transform: pageBg.style.transform || "scale(1)" }
+        ],
+        { duration: 260, iterations: 1 }
+      );
+    });
+  });
+}
+
+function bindHoldStory() {
+  const holdHero = document.getElementById("holdHero");
+  const holdBubble = document.getElementById("holdBubble");
+  if (!holdHero || !holdBubble) return;
+
+  let pressTimer;
+  const start = () => {
+    pressTimer = setTimeout(() => holdBubble.classList.add("show"), 320);
+  };
+  const end = () => {
+    clearTimeout(pressTimer);
+    holdBubble.classList.remove("show");
+  };
+
+  ["mousedown", "touchstart", "pointerdown"].forEach((name) => holdHero.addEventListener(name, start));
+  ["mouseup", "mouseleave", "touchend", "pointerup", "pointercancel"].forEach((name) =>
+    holdHero.addEventListener(name, end)
+  );
+}
+
+function bindTimeline() {
+  const caption = document.getElementById("timelineCaption");
+  const buttons = [...document.querySelectorAll(".timeline-step")];
+  if (!caption || !buttons.length) return;
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      caption.textContent = timelineTexts[index];
+    });
+  });
+}
+
+function bindMeaningCards() {
+  const meaningBox = document.getElementById("meaningBox");
+  document.querySelectorAll(".icon-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      meaningBox.textContent = card.dataset.meaning;
+    });
+  });
+}
+
+function bindFireworks() {
+  const trigger = document.getElementById("fireworksButton");
+  const canvas = document.getElementById("fireworksCanvas");
+  const title = document.getElementById("successTitle");
+  if (!trigger || !canvas || !title) return;
+
+  const ctx = canvas.getContext("2d");
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  };
+  resize();
+  window.addEventListener("resize", resize);
+
+  trigger.addEventListener("click", () => {
+    const particles = [];
+    const rect = canvas.getBoundingClientRect();
+    for (let i = 0; i < 90; i += 1) {
+      particles.push({
+        x: rect.width / 2,
+        y: rect.height / 3,
+        vx: Math.cos((Math.PI * 2 * i) / 18) * (1 + Math.random() * 3),
+        vy: Math.sin((Math.PI * 2 * i) / 18) * (1 + Math.random() * 3),
+        life: 50 + Math.random() * 20,
+        color: ["#ffd56e", "#7fe6d5", "#ffae75", "#ffffff"][i % 4]
+      });
+    }
+
+    title.classList.add("show");
+    setTimeout(() => title.classList.remove("show"), 1800);
+
+    const draw = () => {
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.02;
+        p.life -= 1;
+        ctx.globalAlpha = Math.max(0, p.life / 70);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      const alive = particles.some((p) => p.life > 0);
+      if (alive) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, rect.width, rect.height);
+    };
+
+    draw();
+  });
+}
+
+async function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = src;
+  });
+}
+
+function bindPoster() {
+  const modal = document.getElementById("posterModal");
+  const makePoster = document.getElementById("makePoster");
+  const closePoster = document.getElementById("closePoster");
+  const downloadPoster = document.getElementById("downloadPoster");
+  const canvas = document.getElementById("posterCanvas");
+  const ctx = canvas.getContext("2d");
+
+  async function renderPoster() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, "#dff5ff");
+    gradient.addColorStop(1, "#67c8f8");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const image = await loadImage("./assets/12.png");
+    const imgWidth = canvas.width - 80;
+    const imgHeight = 800;
+    ctx.drawImage(image, 40, 60, imgWidth, imgHeight);
+
+    ctx.fillStyle = "#19405f";
+    ctx.font = "bold 46px Microsoft YaHei";
+    ctx.fillText("超能小勇士", 56, 930);
+
+    ctx.font = "28px Microsoft YaHei";
+    ctx.fillStyle = "rgba(25,64,95,0.86)";
+    ctx.fillText("和大禹一起，用智慧+实力解决难题", 56, 990);
+
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.fillRect(56, 1040, 608, 150);
+    ctx.fillStyle = "#2f88da";
+    ctx.font = "bold 34px Microsoft YaHei";
+    ctx.fillText("超能精神：勇敢 / 动脑 / 坚持 / 担当", 84, 1115);
+    ctx.font = "24px Microsoft YaHei";
+    ctx.fillText("点击保存，把你的专属海报分享出去", 84, 1162);
+
+    downloadPoster.href = canvas.toDataURL("image/png");
+    modal.classList.remove("hidden");
+  }
+
+  makePoster?.addEventListener("click", () => {
+    renderPoster().catch(() => showToast("海报生成失败，请稍后再试"));
+  });
+  closePoster?.addEventListener("click", () => modal.classList.add("hidden"));
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) modal.classList.add("hidden");
+  });
+}
+
+startButton.addEventListener("click", enterStory);
+
+buildNav();
+observePages();
+bindScrollButtons();
+bindTiltPage();
+bindDamBurst();
+bindHeroEffects();
+bindJourneyBar();
+bindSceneTools();
+bindHoldStory();
+bindTimeline();
+bindMeaningCards();
+bindFireworks();
+bindPoster();
+initLoading();
+
+  </script>
+  <style>
+    :root {
+  --bg: #eaf8ff;
+  --blue: #69c6f6;
+  --blue-deep: #2f88da;
+  --teal: #73e0d2;
+  --peach: #ffcaa0;
+  --gold: #ffd56e;
+  --text: #19405f;
+  --white: rgba(255, 255, 255, 0.9);
+  --shadow: 0 18px 40px rgba(23, 108, 171, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 40%),
+    linear-gradient(180deg, #dff5ff 0%, #bde9ff 35%, #8ad7fb 100%);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--text);
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d8f4ff 0%, #a8e3ff 100%);
+}
+
+.loading-bg,
+.wave,
+.page-bg,
+.page-overlay,
+.fireworks,
+.debris-layer,
+.sparkle-layer,
+.resolve-ring {
+  position: absolute;
+  inset: 0;
+}
+
+.wave {
+  bottom: -8%;
+  top: auto;
+  height: 28vh;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  opacity: 0.7;
+  border-radius: 40% 40% 0 0;
+}
+
+.wave-a {
+  background: linear-gradient(180deg, rgba(105, 198, 246, 0.2), rgba(48, 138, 217, 0.65));
+  animation: floatWave 6s linear infinite;
+}
+
+.wave-b {
+  background: linear-gradient(180deg, rgba(115, 224, 210, 0.12), rgba(105, 198, 246, 0.6));
+  height: 22vh;
+  animation: floatWave 8s linear infinite reverse;
+}
+
+.wave-c {
+  background: linear-gradient(180deg, rgba(255, 213, 110, 0.1), rgba(255, 255, 255, 0.45));
+  height: 16vh;
+  animation: floatWave 10s linear infinite;
+}
+
+.loading-content {
+  position: relative;
+  z-index: 2;
+  width: min(88vw, 420px);
+  padding: 30px 24px 36px;
+  text-align: center;
+}
+
+.brand-chip,
+.title-pill,
+.page-tip,
+.step-meter__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow);
+}
+
+.brand-chip {
+  padding: 10px 18px;
+  color: var(--blue-deep);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.loading-content h1 {
+  margin: 22px 0 12px;
+  font-size: clamp(28px, 7vw, 42px);
+  line-height: 1.2;
+}
+
+.loading-content p {
+  margin: 0 0 20px;
+  color: rgba(25, 64, 95, 0.78);
+}
+
+.water-progress {
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 3px 10px rgba(47, 136, 218, 0.12);
+}
+
+.water-progress__fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7fe6d5 0%, #66c7ff 45%, #6f91ff 100%);
+  box-shadow: 0 0 20px rgba(102, 199, 255, 0.65);
+  transition: width 0.18s linear;
+}
+
+.start-button,
+.cta-button,
+.ghost-button,
+.interactive-badge,
+.hero-button,
+.tool-button,
+.scene-chip,
+.icon-card,
+.timeline-step {
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.start-button,
+.cta-button,
+.hero-button {
+  padding: 14px 24px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #ffae75 0%, #ff7e7a 100%);
+  box-shadow: 0 14px 30px rgba(255, 126, 122, 0.28);
+}
+
+.start-button {
+  margin-top: 22px;
+  animation: pulse 1.5s infinite;
+}
+
+.story-app {
+  position: relative;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+
+.story-nav {
+  position: fixed;
+  top: 16px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-nav button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.story-nav button.active {
+  transform: scale(1.35);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(105, 198, 246, 0.35);
+}
+
+.floating-brand {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  left: 14px;
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.audio-panel {
+  position: fixed;
+  top: 54px;
+  left: 14px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+}
+
+.audio-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.74);
+  color: #19405f;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.story-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.page-bg {
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.4s ease;
+}
+
+.move-bg {
+  will-change: transform;
+}
+
+.page-overlay.soft {
+  background: linear-gradient(180deg, rgba(233, 249, 255, 0.15), rgba(16, 74, 122, 0.18));
+}
+
+.page-overlay.flood {
+  background: linear-gradient(180deg, rgba(18, 133, 201, 0.12), rgba(17, 109, 177, 0.28));
+}
+
+.page-overlay.darken {
+  background: linear-gradient(180deg, rgba(9, 46, 78, 0.08), rgba(8, 27, 48, 0.42));
+}
+
+.page-overlay.warm {
+  background: linear-gradient(180deg, rgba(255, 222, 153, 0.08), rgba(23, 64, 95, 0.18));
+}
+
+.page-overlay.bright {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(21, 91, 146, 0.14));
+}
+
+.page-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  padding: max(68px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  gap: 16px;
+}
+
+.bottom-left {
+  align-items: flex-start;
+}
+
+.top-left {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+.top-right {
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.center-bottom {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.intro-inner {
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+}
+
+.glass,
+.copy-card,
+.timeline-caption,
+.meaning-box,
+.flow-caption {
+  max-width: min(92vw, 420px);
+  padding: 18px 18px 20px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.copy-card.slim {
+  max-width: min(90vw, 360px);
+}
+
+.copy-card h2,
+.glass h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(24px, 5.6vw, 34px);
+  line-height: 1.2;
+}
+
+.copy-card p,
+.glass p,
+.timeline-caption,
+.meaning-box,
+.flow-caption {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+.title-pill {
+  padding: 8px 14px;
+  color: var(--blue-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page-tip {
+  padding: 10px 14px;
+  color: var(--blue-deep);
+  font-size: 13px;
+  animation: pulse 1.6s infinite;
+}
+
+.cta-button:hover,
+.ghost-button:hover,
+.interactive-badge:hover,
+.hero-button:hover,
+.tool-button:hover,
+.scene-chip:hover,
+.icon-card:hover,
+.timeline-step:hover {
+  transform: translateY(-2px);
+}
+
+.ghost-button,
+.interactive-badge,
+.tool-button,
+.scene-chip,
+.timeline-step {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.scene-switcher,
+.tool-panel,
+.icon-grid,
+.timeline-box,
+.share-actions,
+.poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.scene-switcher {
+  margin-top: auto;
+}
+
+.scene-chip.active,
+.timeline-step.active {
+  background: linear-gradient(135deg, #7fe6d5 0%, #66c7ff 100%);
+  color: #fff;
+}
+
+.tool-button.active {
+  background: linear-gradient(135deg, #ffcf7b 0%, #ff9d75 100%);
+  color: #fff;
+}
+
+.hero-button {
+  margin-bottom: 6px;
+}
+
+.speech-bubble {
+  position: absolute;
+  right: 20px;
+  top: 18%;
+  z-index: 3;
+  max-width: 220px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.speech-bubble.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.speech-bubble.quiet {
+  right: auto;
+  left: 20px;
+  top: 22%;
+}
+
+.burst-message,
+.success-title,
+.toast {
+  position: fixed;
+  left: 50%;
+  z-index: 40;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: rgba(25, 64, 95, 0.9);
+  color: #fff;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.burst-message,
+.success-title {
+  top: 18%;
+}
+
+.toast {
+  bottom: 24px;
+}
+
+.burst-message.show,
+.success-title.show,
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.debris-layer span,
+.sparkle-layer span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: riseOut 0.9s ease forwards;
+}
+
+.resolve-ring::before,
+.resolve-ring::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 239, 185, 0.75);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+}
+
+.resolve-ring.active::before,
+.resolve-ring.active::after {
+  animation: spread 1.6s ease-out;
+}
+
+.resolve-ring.active::after {
+  animation-delay: 0.28s;
+}
+
+.step-meter {
+  width: min(92vw, 330px);
+  display: grid;
+  gap: 10px;
+}
+
+.step-meter__label {
+  justify-self: start;
+  padding: 8px 14px;
+}
+
+.step-meter__bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.step-meter__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd56e 0%, #7fe6d5 50%, #66c7ff 100%);
+  transition: width 0.25s ease;
+}
+
+.timeline-box {
+  margin-top: auto;
+}
+
+.timeline-caption,
+.meaning-box,
+.flow-caption {
+  max-width: min(92vw, 360px);
+}
+
+.icon-grid {
+  margin-top: auto;
+}
+
+.icon-card {
+  min-width: calc(50% - 6px);
+  padding: 18px 12px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.86);
+  font-weight: 700;
+}
+
+.share-actions {
+  width: 100%;
+}
+
+.poster-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 25, 44, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.poster-panel {
+  position: relative;
+  width: min(92vw, 420px);
+  padding: 18px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 28px 60px rgba(4, 24, 43, 0.35);
+}
+
+.poster-panel canvas {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+.poster-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(25, 64, 95, 0.08);
+}
+
+.fireworks {
+  pointer-events: none;
+}
+
+@keyframes floatWave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-20%);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes riseOut {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, -90px)) scale(0.2);
+  }
+}
+
+@keyframes spread {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+
+@media (min-width: 768px) {
+  .story-page {
+    display: grid;
+    place-items: center;
+  }
+
+  .page-inner {
+    width: min(100%, 520px);
+  }
+
+  .story-nav {
+    right: 24px;
+  }
+}
+
+  </style>
+  <script>
+    (() => {
+      const musicToggle = document.getElementById("musicToggle");
+      const sfxToggle = document.getElementById("sfxToggle");
+      const startButton = document.getElementById("startButton");
+      const storyApp = document.getElementById("storyApp");
+      const pages = [...document.querySelectorAll(".story-page")];
+
+      let audioContext = null;
+      let masterGain = null;
+      let bgmGain = null;
+      let bgmTimer = null;
+      let bgmAudio = null;
+      let audioReady = false;
+      let musicOn = true;
+      let sfxOn = true;
+      let lastPageIndex = -1;
+
+      function ensureAudio() {
+        if (audioContext) return;
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return;
+        audioContext = new Ctor();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.8;
+        masterGain.connect(audioContext.destination);
+        bgmGain = audioContext.createGain();
+        bgmGain.gain.value = 0.14;
+        bgmGain.connect(masterGain);
+      }
+
+      function syncButtons() {
+        if (musicToggle) musicToggle.textContent = musicOn ? "音乐:开" : "音乐:关";
+        if (sfxToggle) sfxToggle.textContent = sfxOn ? "音效:开" : "音效:关";
+      }
+
+      function stopBgm() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+        if (bgmAudio) {
+          bgmAudio.pause();
+          bgmAudio.currentTime = 0;
+        }
+      }
+
+      function playTone(freq, duration, type, gainLevel, delay = 0) {
+        if (!audioContext || !masterGain || !sfxOn) return;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioContext.currentTime + delay);
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(gainLevel, audioContext.currentTime + delay + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(audioContext.currentTime + delay);
+        osc.stop(audioContext.currentTime + delay + duration + 0.05);
+      }
+
+      function playClick() {
+        playTone(760, 0.08, "triangle", 0.18);
+      }
+
+      function playSwitch() {
+        playTone(520, 0.08, "sine", 0.11);
+        playTone(760, 0.09, "sine", 0.11, 0.07);
+      }
+
+      function startBgm() {
+        if (!musicOn) return;
+        if (!bgmAudio) {
+          bgmAudio = new Audio("./assets/soundgallerydt-chinese-china-music-175674.mp3");
+          bgmAudio.loop = true;
+          bgmAudio.preload = "auto";
+          bgmAudio.volume = 0.38;
+        }
+        bgmAudio.play().catch(() => {});
+      }
+
+      async function unlockAudio() {
+        ensureAudio();
+        if (!audioContext) return;
+        if (audioContext.state === "suspended") {
+          await audioContext.resume();
+        }
+        audioReady = true;
+        syncButtons();
+        if (musicOn) startBgm();
+      }
+
+      function toggleMusic() {
+        musicOn = !musicOn;
+        syncButtons();
+        if (musicOn) startBgm();
+        else stopBgm();
+      }
+
+      function toggleSfx() {
+        sfxOn = !sfxOn;
+        syncButtons();
+      }
+
+      if (startButton) {
+        startButton.addEventListener("click", () => {
+          unlockAudio();
+        }, { once: true });
+      }
+
+      musicToggle?.addEventListener("click", () => {
+        playClick();
+        toggleMusic();
+      });
+
+      sfxToggle?.addEventListener("click", () => {
+        playClick();
+        toggleSfx();
+      });
+
+      document.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
+
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("button, a");
+        if (!target) return;
+        if (target === musicToggle || target === sfxToggle) return;
+        if (target.closest(".scene-chip, .timeline-step, [data-scroll]")) {
+          if (audioReady) playSwitch();
+          return;
+        }
+        if (audioReady) playClick();
+      }, true);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const index = pages.indexOf(entry.target);
+            if (index !== lastPageIndex) {
+              if (lastPageIndex !== -1 && audioReady) playSwitch();
+              lastPageIndex = index;
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      pages.forEach((page) => observer.observe(page));
+
+      syncButtons();
+    })();
+  </script>
+</body>
+</html>
