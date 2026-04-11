@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -214,7 +214,6 @@
           <p>遇困难不慌，用智慧加实力，轻松搞定所有难题。点击分享，解锁你的专属超能勇士 IP。</p>
         </div>
         <div class="share-actions">
-          <button class="cta-button" id="makePoster">分享海报</button>
           <button class="ghost-button" data-scroll="1">回到开头</button>
         </div>
       </div>
@@ -1028,6 +1027,21 @@ a {
   justify-content: flex-end;
 }
 
+.celebration-page .page-inner {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.celebration-page .copy-card {
+  margin-inline: auto;
+}
+
+.celebration-page .cta-button {
+  align-self: center;
+}
+
 .intro-inner {
   align-items: center;
   justify-content: flex-end;
@@ -1317,6 +1331,24 @@ a {
 
 .fireworks {
   pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+.celebration-page .fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.celebration-page .success-title {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.celebration-page .success-title.show {
+  transform: translate(-50%, -50%);
 }
 
 @keyframes floatWave {
@@ -1393,6 +1425,34 @@ a {
       let musicOn = true;
       let sfxOn = true;
       let lastPageIndex = -1;
+      let narrationAudio = null;
+      let narrationToken = 0;
+      let narrationDuckVolume = null;
+      const narrationByPage = {
+        2: [{ src: "./assets/baixing_1.mp3", text: "大水来了!家没了!" }],
+        3: [{ src: "./assets/dachen_1.mp3", text: "洪水不退，百姓难活。" }],
+        4: [{ src: "./assets/dayu_1.mp3", text: "天下之灾，我必平息。" }],
+        5: [
+          { src: "./assets/dayu_2.mp3", text: "不能堵，要疏。" },
+          { src: "./assets/dayu_3.mp3", text: "堵水，只是暂时安稳。" }
+        ],
+        6: [
+          { src: "./assets/dayu_4.mp3", text: "引水归海，才是根本。" },
+          { src: "./assets/dayu_6.mp3", text: "一起守家园。" }
+        ],
+        7: [{ src: "./assets/dayu_5.mp3", text: "开山川，通九河。" }],
+        8: [
+          { src: "./assets/jiaren_1.mp3", text: "孩子，快回家吧。" },
+          { src: "./assets/dayu_7.mp3", text: "水未平，不归家。" }
+        ],
+        9: [{ src: "./assets/baixing_2.mp3", text: "我们跟着你!" }],
+        10: [
+          { src: "./assets/baixing_3.mp3", text: "终于平安了!" },
+          { src: "./assets/dayu_8.mp3", text: "天下安定，吾愿足矣。" }
+        ],
+        11: [{ text: "遇难题不退缩，爱动脑想妙招，有干劲肯坚持，有担当为大家。" }],
+        12: [{ text: "遇困境不慌，用智慧加实力，轻松搞定所有难题。" }]
+      };
 
       function ensureAudio() {
         if (audioContext) return;
@@ -1420,6 +1480,116 @@ a {
         if (bgmAudio) {
           bgmAudio.pause();
           bgmAudio.currentTime = 0;
+        }
+      }
+
+      function stopNarration() {
+        narrationToken += 1;
+        if (narrationAudio) {
+          narrationAudio.pause();
+          narrationAudio.currentTime = 0;
+          narrationAudio = null;
+        }
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        if (bgmAudio && narrationDuckVolume !== null) {
+          bgmAudio.volume = narrationDuckVolume;
+          narrationDuckVolume = null;
+        }
+      }
+
+      function speakFallback(text, token) {
+        return new Promise((resolve) => {
+          if (!text || !window.speechSynthesis) {
+            resolve(false);
+            return;
+          }
+          if (token !== narrationToken) {
+            resolve(false);
+            return;
+          }
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "zh-CN";
+          utterance.rate = 0.95;
+          utterance.pitch = 1;
+          utterance.onend = () => resolve(true);
+          utterance.onerror = () => resolve(false);
+          window.speechSynthesis.speak(utterance);
+        });
+      }
+
+      function playNarrationAudio(src, token) {
+        return new Promise((resolve) => {
+          const audio = new Audio(src);
+          audio.preload = "auto";
+          audio.volume = 0.96;
+          narrationAudio = audio;
+
+          const cleanup = () => {
+            audio.onended = null;
+            audio.onerror = null;
+            if (narrationAudio === audio) {
+              narrationAudio = null;
+            }
+          };
+
+          audio.onended = () => {
+            cleanup();
+            resolve(true);
+          };
+          audio.onerror = () => {
+            cleanup();
+            resolve(false);
+          };
+
+          audio
+            .play()
+            .then(() => {
+              if (token !== narrationToken) {
+                cleanup();
+                audio.pause();
+                resolve(false);
+              }
+            })
+            .catch(() => {
+              cleanup();
+              resolve(false);
+            });
+        });
+      }
+
+      async function playNarrationForPage(pageNumber) {
+        const clips = narrationByPage[pageNumber] || [];
+        if (!clips.length || !audioReady) return;
+
+        stopNarration();
+        const token = narrationToken;
+
+        if (bgmAudio && musicOn) {
+          narrationDuckVolume = bgmAudio.volume;
+          bgmAudio.volume = Math.max(0.14, narrationDuckVolume * 0.45);
+        }
+
+        for (const clip of clips) {
+          if (token !== narrationToken) break;
+
+          let played = false;
+          if (clip.src) {
+            played = await playNarrationAudio(clip.src, token);
+          }
+          if (!played && clip.text) {
+            played = await speakFallback(clip.text, token);
+          }
+
+          if (token !== narrationToken) break;
+          if (!played) continue;
+          await new Promise((resolve) => setTimeout(resolve, 120));
+        }
+
+        if (token === narrationToken && narrationDuckVolume !== null && bgmAudio) {
+          bgmAudio.volume = narrationDuckVolume;
+          narrationDuckVolume = null;
         }
       }
 
@@ -1467,6 +1637,9 @@ a {
         audioReady = true;
         syncButtons();
         if (musicOn) startBgm();
+        if (lastPageIndex !== -1) {
+          void playNarrationForPage(Number(pages[lastPageIndex]?.dataset.page));
+        }
       }
 
       function toggleMusic() {
@@ -1518,6 +1691,7 @@ a {
             if (index !== lastPageIndex) {
               if (lastPageIndex !== -1 && audioReady) playSwitch();
               lastPageIndex = index;
+              void playNarrationForPage(Number(entry.target.dataset.page));
             }
           });
         },
