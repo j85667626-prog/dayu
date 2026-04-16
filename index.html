@@ -26,15 +26,15 @@
   <main class="story-app hidden" id="storyApp">
     <div class="floating-brand">超能精神计划</div>
     <nav class="story-nav" id="storyNav"></nav>
-    <div class="audio-panel">
+    <div class="audio-panel hidden" id="audioPanel">
       <button class="audio-btn" id="musicToggle" type="button">音乐:开</button>
       <button class="audio-btn" id="sfxToggle" type="button">音效:开</button>
     </div>
+    <button class="screen-toggle" id="screenToggle" type="button" aria-expanded="false">显示</button>
 
-    <section class="story-page page-intro active" data-page="1" data-title="启动页">
+    <section class="story-page page-intro active screen-cleared" data-page="1" data-title="启动页">
       <div class="page-bg" style="background-image:url('./assets/1.png')"></div>
       <div class="page-overlay soft"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner intro-inner">
         <div class="title-pill">第1页</div>
         <div class="intro-copy glass">
@@ -45,10 +45,9 @@
       </div>
     </section>
 
-    <section class="story-page tilt-page" data-page="2" data-title="发大水啦">
+    <section class="story-page tilt-page screen-cleared" data-page="2" data-title="发大水啦">
       <div class="page-bg move-bg" style="background-image:url('./assets/2.jpg')"></div>
       <div class="page-overlay flood"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner bottom-left">
         <div class="copy-card">
           <div class="title-pill">第2页</div>
@@ -59,10 +58,9 @@
       </div>
     </section>
 
-    <section class="story-page" data-page="3" data-title="老办法失灵">
+    <section class="story-page screen-cleared" data-page="3" data-title="老办法失灵">
       <div class="page-bg" style="background-image:url('./assets/3.jpg')"></div>
       <div class="page-overlay darken"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner center-bottom">
         <button class="interactive-badge" id="collapseDam">点击土堆试试看</button>
         <div class="copy-card">
@@ -75,10 +73,9 @@
       <div class="debris-layer" id="debrisLayer"></div>
     </section>
 
-    <section class="story-page" data-page="4" data-title="大禹登场">
+    <section class="story-page screen-cleared" data-page="4" data-title="大禹登场">
       <div class="page-bg" style="background-image:url('./assets/4.jpg')"></div>
       <div class="page-overlay warm"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner center-bottom">
         <button class="hero-button" id="heroEntry">点亮大禹</button>
         <div class="copy-card">
@@ -91,10 +88,9 @@
       <div class="sparkle-layer" id="sparkleLayer"></div>
     </section>
 
-    <section class="story-page" data-page="5" data-title="决心升级">
+    <section class="story-page screen-cleared" data-page="5" data-title="决心升级">
       <div class="page-bg" style="background-image:url('./assets/5.jpg')"></div>
       <div class="page-overlay warm"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner top-right">
         <div class="copy-card">
           <div class="title-pill">第5页</div>
@@ -106,10 +102,9 @@
       <div class="resolve-ring" id="resolveRing"></div>
     </section>
 
-    <section class="story-page journey-page" data-page="6" data-title="出发治水">
+    <section class="story-page journey-page screen-cleared" data-page="6" data-title="出发治水">
       <div class="page-bg" style="background-image:url('./assets/6.jpg')"></div>
       <div class="page-overlay bright"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner bottom-left">
         <div class="copy-card">
           <div class="title-pill">第6页</div>
@@ -123,10 +118,9 @@
       </div>
     </section>
 
-    <section class="story-page" data-page="7" data-title="挖河道开山口">
+    <section class="story-page screen-cleared" data-page="7" data-title="挖河道开山口">
       <div class="page-bg" style="background-image:url('./assets/7.jpg')"></div>
       <div class="page-overlay bright"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner">
         <div class="copy-card top-left slim">
           <div class="title-pill">第7页</div>
@@ -145,10 +139,9 @@
       </div>
     </section>
 
-    <section class="story-page" data-page="8" data-title="第一次过家门">
+    <section class="story-page screen-cleared" data-page="8" data-title="第一次过家门">
       <div class="page-bg" style="background-image:url('./assets/8.jpg')"></div>
       <div class="page-overlay warm"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner bottom-left">
         <div class="copy-card">
           <div class="title-pill">第8页</div>
@@ -160,10 +153,9 @@
       <div class="speech-bubble quiet" id="holdBubble">等治好洪水，再回家看你们。</div>
     </section>
 
-    <section class="story-page timeline-page" data-page="9" data-title="三过家门">
+    <section class="story-page timeline-page screen-cleared" data-page="9" data-title="三过家门">
       <div class="page-bg" style="background-image:url('./assets/9.jpg')"></div>
       <div class="page-overlay soft"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner">
         <div class="copy-card top-left slim">
           <div class="title-pill">第9页</div>
@@ -179,10 +171,9 @@
       </div>
     </section>
 
-    <section class="story-page celebration-page" data-page="10" data-title="治水成功">
+    <section class="story-page celebration-page screen-cleared" data-page="10" data-title="治水成功">
       <div class="page-bg" style="background-image:url('./assets/10.jpg')"></div>
       <div class="page-overlay bright"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner center-bottom">
         <button class="cta-button" id="fireworksButton">点击屏幕放烟花</button>
         <div class="copy-card">
@@ -195,10 +186,9 @@
       <div class="success-title" id="successTitle">治水成功！太厉害啦</div>
     </section>
 
-    <section class="story-page" data-page="11" data-title="超能精神">
+    <section class="story-page screen-cleared" data-page="11" data-title="超能精神">
       <div class="page-bg" style="background-image:url('./assets/11.jpg')"></div>
       <div class="page-overlay warm"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner">
         <div class="copy-card top-left slim">
           <div class="title-pill">第11页</div>
@@ -215,10 +205,9 @@
       </div>
     </section>
 
-    <section class="story-page share-page" data-page="12" data-title="分享页">
+    <section class="story-page share-page screen-cleared" data-page="12" data-title="分享页">
       <div class="page-bg" style="background-image:url('./assets/12.png')"></div>
       <div class="page-overlay soft"></div>
-      <button class="screen-toggle" type="button" aria-expanded="true">清屏</button>
       <div class="page-inner bottom-left">
         <div class="copy-card">
           <div class="title-pill">第12页</div>
@@ -252,6 +241,8 @@ const startButton = document.getElementById("startButton");
 const pages = [...document.querySelectorAll(".story-page")];
 const storyNav = document.getElementById("storyNav");
 const toast = document.getElementById("toast");
+const audioPanel = document.getElementById("audioPanel");
+const screenToggle = document.getElementById("screenToggle");
 const musicToggle = document.getElementById("musicToggle");
 const sfxToggle = document.getElementById("sfxToggle");
 
@@ -272,7 +263,23 @@ let audioReady = false;
 let musicEnabled = true;
 let sfxEnabled = true;
 let lastPageIndex = -1;
+let screenCleared = true;
 window.__dayuAudioManager = true;
+
+function syncAudioPanelVisibility() {
+  const currentPage = pages[lastPageIndex];
+  const shouldShow = !!currentPage && !screenCleared;
+  audioPanel?.classList.toggle("hidden", !shouldShow);
+}
+
+function applyScreenState() {
+  pages.forEach((page) => page.classList.toggle("screen-cleared", screenCleared));
+  if (screenToggle) {
+    screenToggle.textContent = screenCleared ? "显示" : "清屏";
+    screenToggle.setAttribute("aria-expanded", String(!screenCleared));
+  }
+  syncAudioPanelVisibility();
+}
 
 function ensureAudioContext() {
   if (audioContext) return;
@@ -290,6 +297,7 @@ function ensureAudioContext() {
 function syncAudioButtons() {
   if (musicToggle) musicToggle.textContent = musicEnabled ? "音乐:开" : "音乐:关";
   if (sfxToggle) sfxToggle.textContent = sfxEnabled ? "音效:开" : "音效:关";
+  syncAudioPanelVisibility();
 }
 
 function stopBackgroundMusic() {
@@ -370,21 +378,12 @@ function showToast(text) {
 }
 
 function bindScreenToggles() {
-  document.querySelectorAll(".story-page .screen-toggle").forEach((button) => {
-    const page = button.closest(".story-page");
-    if (!page) return;
+  if (!screenToggle) return;
 
-    const sync = () => {
-      const cleared = page.classList.contains("screen-cleared");
-      button.textContent = cleared ? "恢复" : "清屏";
-      button.setAttribute("aria-expanded", String(!cleared));
-    };
-
-    sync();
-    button.addEventListener("click", () => {
-      page.classList.toggle("screen-cleared");
-      sync();
-    });
+  applyScreenState();
+  screenToggle.addEventListener("click", () => {
+    screenCleared = !screenCleared;
+    applyScreenState();
   });
 }
 
@@ -427,8 +426,12 @@ function observePages() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const index = pages.indexOf(entry.target);
+        pages.forEach((page) => page.classList.remove("active"));
+        entry.target.classList.add("active");
         navButtons.forEach((btn) => btn.classList.remove("active"));
         navButtons[index]?.classList.add("active");
+        lastPageIndex = index;
+        syncAudioPanelVisibility();
       });
     },
     { threshold: 0.55 }
@@ -1075,10 +1078,11 @@ a {
 }
 
 .screen-toggle {
-  position: absolute;
-  bottom: calc(env(safe-area-inset-top) + 16px);
+  position: fixed;
   right: 16px;
-  z-index: 5;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  z-index: 25;
+  display: inline-flex;
   padding: 10px 16px;
   border: 0;
   border-radius: 999px;
@@ -1086,6 +1090,7 @@ a {
   box-shadow: var(--shadow);
   color: var(--text);
   font-weight: 700;
+  backdrop-filter: blur(10px);
 }
 
 .screen-toggle:hover {
@@ -1411,10 +1416,6 @@ a {
 .story-page.screen-cleared .resolve-ring,
 .story-page.screen-cleared .success-title {
   display: none !important;
-}
-
-.story-page.screen-cleared .screen-toggle {
-  display: inline-flex !important;
 }
 
 @keyframes floatWave {
